@@ -2,6 +2,8 @@
 title: "Blog"
 ---
 
+![Test](/images/engine.png)
+
 <div style="text-align: center; margin-top: 1em;">
 {{< hextra/hero-badge link="index.xml" >}}
   <span>RSS Feed</span>

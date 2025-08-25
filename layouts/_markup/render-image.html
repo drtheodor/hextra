@@ -9,6 +9,15 @@
 {{- $startsWithRelative := hasPrefix $dest "../" -}}
 
 {{- if and $dest $isLocal -}}
+  {{- with or (.Page.Resources.Get $dest) (resources.Get $dest) -}}
+    {{/* .Process does not work on svgs */}}
+    {{- if (eq .MediaType.SubType "png") -}}
+      {{/* Retrieve the $image resource from local or global resources */}}
+      {{- $processed := .Process "webp" -}}
+      {{- $dest = $processed.RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  
   {{- if $startsWithSlash -}}
     {{- with or (.PageInner.Resources.Get $url.Path) (resources.Get $url.Path) -}}
       {{/* Images under assets directory */}}
@@ -22,15 +31,6 @@
   {{- else if and $isPage (not $startsWithRelative) -}}
     {{/* Images that are sibling to the individual page file */}}
     {{ $dest = (printf "../%s" $dest) }}
-  {{- end -}}
-  
-  {{- with or (.Page.Resources.Get $dest) (resources.Get $dest) -}}
-    {{/* .Process does not work on svgs */}}
-    {{- if (not (eq .MediaType.SubType "svg")) -}}
-      {{/* Retrieve the $image resource from local or global resources */}}
-      {{- $processed := .Process "webp" -}}
-      {{- $dest = $processed.RelPermalink -}}
-    {{- end -}}
   {{- end -}}
 {{- end -}}
 
