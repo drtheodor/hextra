@@ -11,13 +11,15 @@
 {{- if and $dest $isLocal -}}
   {{- with or (.Page.Resources.Get $dest) (resources.Get $dest) -}}
     {{/* .Process does not work on svgs */}}
-    {{- if (eq .MediaType.SubType "png") -}}
+    {{- if not (or (eq .MediaType.SubType "svg") (eq .MediaType.SubType "webp")) -}}
       {{/* Retrieve the $image resource from local or global resources */}}
       {{- $processed := .Process "webp" -}}
       {{- $dest = $processed.RelPermalink -}}
+      {{- $url = urls.Parse $dest -}}
     {{- end -}}
   {{- end -}}
   
+  {{/* Replace with safeUrl? */}}
   {{- if $startsWithSlash -}}
     {{- with or (.PageInner.Resources.Get $url.Path) (resources.Get $url.Path) -}}
       {{/* Images under assets directory */}}
