@@ -9,23 +9,20 @@
 {{- $startsWithRelative := hasPrefix $dest "../" -}}
 
 {{- if and $dest $isLocal -}}
-  {{- with or (.Page.Resources.Get $dest) (resources.Get $dest) -}}
-    {{/* .Process does not work on svgs */}}
-    {{- if not (or (eq .MediaType.SubType "svg") (eq .MediaType.SubType "webp")) -}}
-      {{/* Retrieve the $image resource from local or global resources */}}
-      {{- $processed := .Process "webp" -}}
-      {{- $dest = $processed.RelPermalink -}}
-      {{- $url = urls.Parse $dest -}}
-    {{- end -}}
-  {{- end -}}
-  
-  {{/* Replace with safeUrl? */}}
+  {{/* .Process does not work on svgs */}}
   {{- if $startsWithSlash -}}
     {{- with or (.PageInner.Resources.Get $url.Path) (resources.Get $url.Path) -}}
       {{/* Images under assets directory */}}
       {{- $query := cond $url.RawQuery (printf "?%s" $url.RawQuery) "" -}}
       {{- $fragment := cond $url.Fragment (printf "#%s" $url.Fragment) "" -}}
       {{- $dest = printf "%s%s%s" .RelPermalink $query $fragment -}}
+      {{- if not (or (eq .MediaType.SubType "svg") (eq .MediaType.SubType "webp")) -}}
+        {{/* Retrieve the $image resource from local or global resources */}}
+        {{- $processed := .Process "webp" -}}
+
+        {{/* Lazy ass fix */}}
+        {{- $dest = printf "/%s" $processed.RelPermalink -}}
+      {{- end -}}
     {{- else -}}
       {{/* Images under static directory */}}
       {{- $dest = (relURL (strings.TrimPrefix "/" $dest)) -}}
