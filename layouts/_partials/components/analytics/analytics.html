@@ -6,6 +6,10 @@
   {{ partial "google-analytics.html" . -}}
 {{- end }}
 
+{{- if .Site.Config.Services.MinGoogleAnalytics.ID }}
+  {{ partial "minimal-google-analytics.html" . -}}
+{{- end }}
+
 <!-- Umami -->
 {{- if .Site.Params.analytics.umami -}}
   {{ partial "components/analytics/umami.html" . }}
