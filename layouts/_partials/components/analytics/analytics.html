@@ -7,7 +7,7 @@
 {{- end }}
 
 {{- if .Site.Params.analytics.minGoogleAnalytics.ID }}
-  {{ partial "minimal-google-analytics.html" . -}}
+  {{ partial "components/analytics/minimal-google-analytics.html" . -}}
 {{- end }}
 
 <!-- Umami -->
