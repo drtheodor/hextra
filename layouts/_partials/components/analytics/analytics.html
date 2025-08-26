@@ -6,7 +6,7 @@
   {{ partial "google-analytics.html" . -}}
 {{- end }}
 
-{{- if .Site.Params.analytics.minGoogleAnalytics.ID }}
+{{- if .Site.Params.analytics.minGoogleAnalytics }}
   {{ partial "components/analytics/minimal-google-analytics.html" . -}}
 {{- end }}
 
