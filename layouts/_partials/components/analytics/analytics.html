@@ -4,7 +4,7 @@
 {{- if .Site.Config.Services.GoogleAnalytics.ID -}}
   {{- if .Site.Params.analytics.minGoogleAnalytics -}}
     {{- partial "components/analytics/minimal-google-analytics.html" . -}}
-  {{- else -}]
+  {{- else -}}
     <link rel="preconnect" href="https://www.googletagmanager.com" crossorigin />
     {{ partial "google-analytics.html" . -}}
   {{- end -}}
