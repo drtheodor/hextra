@@ -9,5 +9,5 @@
   {{- if hugo.IsProduction }}
     {{- $js = $js | fingerprint }}
   {{- end }}
-  <script defer data-id="{{ . }}" src="{{ $js.RelPermalink }}"></script>
+  <script defer data-gid="{{ . }}" src="{{ $js.RelPermalink }}"></script>
 {{- end -}}
