@@ -50,6 +50,7 @@ const docLoc = document.location;
 const w = window;
 const s = screen;
 const nav = navigator || {};
+const trackingId = doc.currentScript.dataset.gid; // set here your Measurement ID for GA4 / Stream ID
 
 const extensions = ["pdf", "xls", "xlsx", "doc", "docx", "txt", "rtf", "csv", "exe", "key", "pps", "ppt", "pptx", "7z", "pkg", "rar", "gz", "zip", "avi", "mov", "mp4", "mpe", "mpeg", "wmv", "mid", "midi", "mp3", "wav", "wma"];
 
@@ -58,8 +59,6 @@ function a(extCurrent, filename, targetText, splitOrigin) {
     // debug options to clean cache
     // localStorage.clear();
     // sessionStorage.clear();
-
-    const trackingId = "G-XXXXXXXXXX"; // set here your Measurement ID for GA4 / Stream ID
 
     // gmt > If the current hit is coming was generated from GTM, it will contain a hash of current GTM/GTAG config, example: 2oear0
     // Currently not in use, leave XXXXXX , under investigation
